@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegando em Dilemas Digitais - Blog Tech</title>
+    <style>
+        header {
+            background-color: #9acbff;
+            color: #001555;
+            text-align: center;
+            max-width: 1000px; /* Aumentei um pouco para caber o título maior */
+            margin: 30px auto; /* Centralizado com margem superior/inferior */
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        header h1 {
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #002447;
+        }
+
+        header button {
+            background-color: #001555;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        header button:hover {
+            background-color: #183C63;
+        }
+
+        body {
+            background-color: #f0f0f0; /* Um cinza claro para o fundo do body, mais suave */
+            font-family: Arial, sans-serif; /* Uma fonte padrão para melhor leitura */
+            margin: 0;
+            padding: 20px;
+        }
+
+        main {
+            /* Removi o background-color: #3d708d; daqui para que cada article tenha seu próprio fundo */
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        article {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white; /* Articles com fundo branco para contraste */
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            box-sizing: border-box; /* Garante que padding não aumente o tamanho total */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra suave para os artigos */
+        }
+
+        article:last-of-type {
+             margin-bottom: 40px; /* Espaço para o quiz */
+        }
+
+        article div {
+            flex: 1; /* Permite que os textos ocupem a maior parte do espaço */
+            padding-right: 20px;
+        }
+
+        article .imagem-container {
+            flex: 0 0 auto; /* Impede a imagem de se esticar ou encolher */
+            width: 250px; /* Largura para a imagem principal do artigo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .imagem-capa {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #183C63;
+            margin-top: 0;
+        }
+
+        p {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .artigo-autor {
+            font-weight: bold;
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .proposta-solucao {
+            background-color: #e6f7ff;
+            border-left: 5px solid #183C63;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .proposta-solucao h3 {
+            color: #001555;
+            margin-top: 0;
+        }
+
+        /* Removi a estilização original para img { width: 80px; height: 80px; } 
+           e div p { font-weight: bold; } pois elas eram muito específicas 
+           e atrapalhavam o layout responsivo e a leitura do texto. */
+
+        article button {
+            background-color: transparent;
+            border: 1px solid #ccc;
+            color: #555;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        article button:hover {
+            border-color: #999;
+            background-color: #f9f9f9;
+        }
+
+        article button span {
+            font-weight: bold;
+        }
+
+        /* Estilos do Quiz */
+        .quiz-container {
+            background-color: #183C63;
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .quiz-container h2 {
+            color: #9acbff;
+        }
+
+        .pergunta {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .pergunta p {
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .quiz-option {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .quiz-option:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .quiz-option.selected {
+            background-color: #9acbff;
+            color: #001555;
+            font-weight: bold;
+        }
+
+        #submit-quiz, #final-result {
+            background-color: #9acbff;
+            color: #001555;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #submit-quiz:hover {
+            background-color: #55b2ff;
+        }
+
+        #final-result {
+            display: none;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #183C63;
+            color: #9acbff; /* Corrigi a cor do texto do footer */
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            color: #9acbff;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Dilemas Digitais & Soluções Conscientes</h1>
+        <p>Um blog para refletirmos sobre o impacto da tecnologia e construirmos um futuro digital mais ético e saudável.</p>
+        <div>
+            <button class="header-like">❤️ <span>0</span></button>
+            <button class="header-dislike">👎 <span>0</span></button>
+        </div>
+    </header>
+
+    <main>
+        <article>
+            <div>
+                <h2>1. O Fim da Privacidade? Vigilância e Dados Pessoais</h2>
+                <p class="artigo-autor">Por: Equipe Blog Tech</p>
+                <p>Nossas pegadas digitais são rastreadas, coletadas e analisadas o tempo todo por empresas e governos. As redes sociais sabem mais sobre nós do que nossos familiares, criando bolhas de informação e manipulando comportamentos através de publicidade micro-direcionada.</p>
+                
+                <div class="proposta-solucao">
+                    <h3>Proposta de Solução:</h3>
+                    <p>Precisamos de leis de proteção de dados mais robustas (como a LGPD no Brasil e GDPR na Europa) e fiscalização rigorosa. Individualmente, devemos utilizar ferramentas que aumentem o anonimato (VPNs, navegadores focados em privacidade), ler as políticas de privacidade (mesmo que resumidamente) e ser conscientes sobre quais informações compartilhamos.</p>
+                </div>
+
+                <div class="likes-container">
+                    <button class="artigo-like">❤️ <span>0</span></button>
+                    <button class="artigo-dislike">👎 <span>0</span></button>
+                </div>
+            </div>
+            <div class="imagem-container">
+                <img src="https://images.unsplash.com/photo-1510931221111-96f7c9e03d4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTkyMXwwfDF8c2VhcmNofDE0fHxkYXRhJTIwcHJpdmFjeXxlbnwwfHx8fDE2ODk2NTU3ODk&ixlib=rb-4.0.3&q=80&w=400" alt="Visualização de dados e privacidade" class="imagem-capa">
+            </div>
+        </article>
+
+        <article>
+            <div>
+                <h2>2. Desinformação em Escala: As 'Fake News' e a Pós-Verdade</h2>
+                <p class="artigo-autor">Por: Equipe Blog Tech</p>
+                <p>A rapidez com que as informações se espalham online, combinada com a facilidade de criação de conteúdos falsos, gerou uma crise de confiança. Algoritmos de redes sociais favorecem conteúdos sensacionalistas que geram engajamento, mesmo que não sejam verdadeiros, impactando processos democráticos e decisões de saúde pública.</p>
+                
+                <div class="proposta-solucao">
+                    <h3>Proposta de Solução:</h3>
+                    <p>Investir massivamente em educação midiática para que os cidadãos possam desenvolver senso crítico sobre o que consomem e compartilham. Plataformas digitais devem aprimorar seus mecanismos de detecção e rótulo de conteúdo falso, trabalhando em parceria com agências de checagem independentes. A transparência nos algoritmos de recomendação é fundamental.</p>
+                </div>
+
+                <div class="likes-container">
+                    <button class="artigo-like">❤️ <span>0</span></button>
+                    <button class="artigo-dislike">👎 <span>0</span></button>
+                </div>
+            </div>
+            <div class="imagem-container">
+                <img src="https://images.unsplash.com/photo-1626081198424-df37340d6c90?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTkyMXwwfDF8c2VhcmNofDh8fGZha2UlMjBuZXdzfGVufDB8fHx8MTY4OTY1NTg0OQ&ixlib=rb-4.0.3&q=80&w=400" alt="Manchete de jornal falsa 'Fake News'" class="imagem-capa">
+            </div>
+        </article>
+
+        <article>
+            <div>
+                <h2>3. O Preço do Engajamento: Vício em Telas e Impactos na Saúde Mental```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilemas Digitais e Soluções</title>
+    <style>
+        /* Estilos originais mantidos e otimizados */
+        header {
+            background-color: #9acbff;
+            color: #001555;
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 30px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #002447;
+        }
+
+        body {
+            background-color: #f4f4f9; /* Mudado de "yellow" para um tom neutro para o blog,
+                                          mantendo a estética do código original. */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        main {
+            /* Removi o background-color: #3d708d; daqui para que os artigos se destaquem individualmente */
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Removi o estilo global img { width: 80px; height: 80px; } e div p { font-weight: bold; }
+           para não interferir com os novos elementos e a leitura do texto. */
+
+        .artigo-autor {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        article {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgb(138, 178, 224);
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            box-sizing: border-box; /* Garante que padding não aumente o tamanho total */
+        }
+
+        article h2 {
+            margin-top: 0;
+            color: #001555;
+        }
+
+        article p {
+            color: #002447;
+            line-height: 1.6;
+        }
+
+        .imagem-container {
+            width: 200px;
+            height: 200px;
+            flex-shrink: 0; /* Impede a imagem de encolher */
+            margin-left: 20px;
+        }
+
+        .imagem {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+            border-radius: 5px;
+        }
+
+        .proposta-solucao {
+            background-color: #f0f8ff;
+            border-left: 5px solid #001555;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .proposta-solucao h3 {
+            color: #001555;
+            margin-top: 0;
+        }
+
+        button {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+
+        article button {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: #002447;
+        }
+
+        article button:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        footer {
+            background-color: #183C63;
+            color: rgb(105, 152, 214);
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Estilos do Quiz */
+        .quiz-container {
+            background-color: #001555;
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .quiz-container h2 {
+            color: #9acbff;
+        }
+
+        .pergunta {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .pergunta p {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .resposta-opcao {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+        }
+
+        .resposta-opcao:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .resposta-opcao.selected {
+            background-color: #9acbff;
+            color: #001555;
+            font-weight: bold;
+        }
+
+        #final-score {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #9acbff;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Dilemas Digitais em Foco</h1>
+        <p>Analisando os desafios da era tecnológica com foco em soluções equilibradas.</p>
+        <button class="main-like">❤️<span>0</span></button>
+        <button class="main-dislike">👎<span>0</span></button>
+    </header>
+
+    <main>
+        <article>
+            <div>
+                <h2>O Dilema da Privacidade Online e a Coleta de Dados</h2>
+                <p class="artigo-autor">Por: Equipe Blog Tech</p>
+                <p>Nossas pegadas digitais são coletadas constantemente por empresas e governos, alimentando algoritmos e criando bolhas de informação. O dilema é o equilíbrio entre a conveniência de serviços personalizados e a perda de controle sobre nossas vidas privadas.</p>
+                
+                <div class="proposta-solucao">
+                    <h3>Proposta de Solução:</h3>
+                    <p>Precisamos de leis de proteção de dados mais robustas e transparência total sobre quais dados são coletados e para quê. Individualmente, devemos utilizar ferramentas que aumentem a privacidade (como VPNs e navegadores seguros) e ler atentamente as políticas de privacidade, mesmo que sejam longas.</p>
+                </div>
+
+                <button>❤️<span>0</span></button>
+                <button>👎<span>0</span></button>
+            </div>
+            <div class="imagem-container">
+                <img src="[https://images.unsplash.com/photo-1510931221111-96f7c9e03d4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTkyMXwwfDF8c2VhcmNofDE0fHx0ZWNobm9sb2d5JTIwcHJpdmFjeXxlbnwwfHx8fDE2ODk2NDMxNTA&ixlib=rb-4.0.3&q=80&w=200](https://images.unsplash.com/photo-1510931221111-96f7c9e03d4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTkyMXwwfDF8c2VhcmNofDE0fHx0ZWNobm9sb2d5JTIwcHJpdmFjeXxlbnwwfHx8fDE2ODk2NDMxNTA&ixlib=rb-4.0.3&q=80&w=200)" class="imagem" alt="Ilustração de dados pessoais e segurança">
+            </div>
+        </article>
+
+        <article>
+            <div>
+                <h2>A Era da Pós-Verdade: O Desafio das 'Fake News' e Desinformação</h2>
+                <p class="artigo-autor">Por: Equipe Blog Tech</p>
+                <p>A rapidez com que a informação (e desinformação) viaja nas redes sociais gerou uma crise de confiança. Algoritmos tendem a favorecer conteúdos sensacionalistas que geram engajamento, muitas vezes espalhando mentiras que têm impacto real no mundo.</p>
+                
+                <div class="proposta-solucao">
+                    <h3>Proposta de Solução:</h3>
+                    <p>O desenvolvimento do pensamento crítico e da alfabetização midiática é fundamental. As plataformas digitais devem aprimorar seus mecanismos de checagem de fatos e rotular conteúdos duvidosos. Individualmente, é vital verificar a fonte antes de compartilhar, usando sites de checagem reconhecidos.</p>
+                </div>
+
+                <button>❤️<span>0</span></button>
+                <button>👎<span>0</span></button>
+            </div>
+            <div class="imagem-container">
+                <img src="[https://images.unsplash.com/photo-1626081198424-df37340d6c90?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTkyMXwwfDF8c2VhcmNofDh8fGZha2UlMjBuZXdzfGVufDB8fHx8MTY4OTY0MzIxNA&ixlib=rb-4.0.3&q=80&w=200](https://images.unsplash.com/photo-1626081198424-df37340d6c90?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTkyMXwwfDF8c2VhcmNofDh8fGZha2UlMjBuZXdzfGVufDB8fHx8MTY4OTY0MzIxNA&ixlib=rb-4.0.3&q=80&w=200)" class="imagem" alt="Título de jornal com a palavra 'Fake News'">
+            </div>
+        </article>
+
+        <article>
+            <div>
+                <h2>O Preço da Conexão: Vício em Telas e Saúde Mental</h2>
+                <p class="artigo-autor">Por: Equipe Blog Tech</p>
+                <p>As plataformas digitais são desenhadas para maximizar o tempo de uso, explorando o sistema de recompensa do nosso cérebro. O dilema é equilibrar os benefícios da conexão social e do acesso à informação com os riscos de ansiedade, depressão e insônia associados ao uso excessivo.</p>
+                
+                <div class="proposta-solucao">
+                    <h3>Proposta de Solução:</h3>
+                    <p>Adoção do 'bem-estar digital'. Ferramentas de gerenciamento de tempo integradas aos dispositivos são essenciais. Devemos estabelecer 'desintoxicações digitais' regulares e criar regras para espaços e momentos sem telas (como nas refeições e no quarto). A conscientização sobre o uso é o primeiro passo.</p>
+                </div>
+
+                <button>❤️<span>0</span></button>
+                <button>👎<span>0</span></button>
+            </div>
+            <div class="imagem-container">
+                <img src="[https://images.unsplash.com/photo-1549497514-107408642d66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTkyMXwwfDF8c2VhcmNofDEzfHxzbWFydHBob25lJTIwYWRkaWN0aW9ufGVufDB8fHx8MTY4OTY0MzI3OQ&ixlib=rb-4.0.3&q=80&w=200](https://images.unsplash.com/photo-1549497514-107408642d66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTkyMXwwfDF8c2VhcmNofDEzfHxzbWFydHBob25lJTIwYWRkaWN0aW9ufGVufDB8fHx8MTY4OTY0MzI3OQ&ixlib=rb-4.0.3&q=80&w=200)" class="imagem" alt="Pessoa olhando para o celular no escuro">
+            </div>
+        </article>
+    </main>
+
+    <div class="quiz-container">
+        <h2>Quiz: Qual o seu nível de Consciência Digital?</h2>
+        <div id="quiz">
+            </div>
+        <button id="submit-quiz">Enviar Respostas</button>
+        <p id="final-score"></p>
+    </div>
+
+    <footer>
+        <p> 2026 Dilemas Digitais Blog | Conteúdo e Desenvolvimento por Equipe Tech | Estilo baseado em Ana Beatriz</p>
+    </footer>
+
+    <script>
+        // Funcionalidade de curtidas/descurtidas original mantida
+        const botoes = document.querySelectorAll("button:not(#submit-quiz)"); // Excluí o botão do quiz
+        botoes.forEach(function (botao) {
+            let curtiu = false;
+            botao.addEventListener("click", botaoClicado);
+            function botaoClicado() {
+                console.log("fui clicado");
+                let texto = botao.querySelector("span");
+                if (texto) { // Verifica se existe span antes de alterar
+                    if (curtiu === false) {
+                        texto.textContent++;
+                        curtiu = true;
+                    } else {
+                        texto.textContent--;
+                        curtiu = false;
+                    }
+                }
+            }
+        });
+
+        // Funcionalidade do Quiz
+        const quizData = [
+            {
+                pergunta: "1. Você geralmente lê a política de privacidade de um novo aplicativo?",
+                opcoes: ["Sim, sempre e com atenção.", "Geralmente sim, para os mais importantes.", "Raramente, só se eu estiver desconfiado.", "Não, eu apenas aceito."],
+                resposta: 0 // Índice da resposta 'ideal'
+            },
+            {
+                pergunta: "2. Antes de compartilhar uma notícia nas redes sociais, o que você faz?",
+                opcoes: ["Verifico a fonte e procuro em sites de checagem.", "Verifico apenas a fonte principal da notícia.", "Eu leio apenas o título, se parecer verdade, compartilho.", "Eu compartilho se meus amigos compartilharem."],
+                resposta: 0
+            },
+            {
+                pergunta: "3. Com que frequência você faz uma 'desintoxicação digital' (ficar sem telas por um tempo)?",
+                opcoes: ["Regularmente (ex: um dia por semana).", "Ocasionalmente (ex: nas férias).", "Raramente.", "Nunca."],
+                resposta: 0
+            }
+        ];
+
+        const quizContainer = document.getElementById("quiz");
+        const submitButton = document.getElementById("submit-quiz");
+        const scoreContainer = document.getElementById("final-score");
+
+        function renderQuiz() {
+            let quizHTML = "";
+            quizData.forEach((item, index) => {
+                quizHTML += `
+                    <div class="pergunta">
+                        <p>${item.pergunta}</p>
+                        ${item.opcoes.map((opcao, i) => `
+                            <span class="resposta-opcao" data-pergunta="${index}" data-resposta="${i}">${opcao}</span>
+                        `).join('')}
+                    </div>
+                `;
+            });
+            quizContainer.innerHTML = quizHTML;
+
+            // Funcionalidade de seleção
+            const opcoesRespostas = document.querySelectorAll('.resposta-opcao');
+            opcoesRespostas.forEach(opcao => {
+                opcao.addEventListener('click', function() {
+                    const perguntaIndex = this.getAttribute('data-pergunta');
+                    
+                    // Remove 'selected' de todas as opções desta pergunta
+                    document.querySelectorAll(`.resposta-opcao[data-pergunta="${perguntaIndex}"]`).forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Adiciona 'selected' à opção clicada
+                    this.classList.add('selected');
+                });
+            });
+        }
+
+        function calculateScore() {
+            let score = 0;
+            const perguntasSelect = document.querySelectorAll('.resposta-opcao.selected');
+
+            perguntasSelect.forEach(resposta => {
+                const perguntaIndex = parseInt(resposta.getAttribute('data-pergunta'));
+                const respostaIndex = parseInt(resposta.getAttribute('data-resposta'));
+                
+                // Se a resposta selecionada for a ideal (índice 0 neste caso)
+                if (respostaIndex === quizData[perguntaIndex].resposta) {
+                    score++;
+                }
+            });
+
+            // Exibir pontuação
+            scoreContainer.innerHTML = `Você pontuou ${score} de ${quizData.length} no teste de Consciência Digital.`;
+            scoreContainer.style.display = "block";
+            submitButton.style.display = "none"; // Esconde o botão após envio
+        }
+
+        renderQuiz();
+        submitButton.addEventListener("click", calculateScore);
+
+    </script>
+
+</body>
+
+</html>
